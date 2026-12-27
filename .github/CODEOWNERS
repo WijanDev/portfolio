@@ -1,0 +1,20 @@
+# Sensitive paths require a human merge.
+# GitHub auto-merge is only for low and medium risk pull requests.
+# Required checks still apply. Nobody in this file can bypass them.
+
+/src/server/ @WijanDev
+/.github/workflows/ @WijanDev
+/.agents/ @WijanDev
+/AGENTS.md @WijanDev
+/.cursor/rules/ @WijanDev
+/.github/CODEOWNERS @WijanDev
+/.github/rulesets/ @WijanDev
+/scripts/merge-policy.mjs @WijanDev
+/scripts/enable-auto-merge.mjs @WijanDev
+/scripts/check-reviews.mjs @WijanDev
+/scripts/check-jira-key.mjs @WijanDev
+/scripts/generate-route-tree.mjs @WijanDev
+/scripts/generate-release-notes.mjs @WijanDev
+/scripts/fill-pull-request-body.mjs @WijanDev
+/scripts/apply-development-shield.mjs @WijanDev
+/vite.config.ts @WijanDev

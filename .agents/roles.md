@@ -1,0 +1,40 @@
+# Agent roles
+
+Portfolio uses four separated roles, matching `khhub`. One agent never wears two of these hats on the same ticket (except under the narrow fast track for trivial copy or project-data edits documented in [workflow.md](workflow.md#fast-track-for-trivial-copy-or-project-data-edits)).
+
+| Role | Who | Model | Owns | Must not |
+| --- | --- | --- | --- | --- |
+| Orchestrator | The agent the human talks to | Effort at least `high`. An optimal proposing model. Minimum Grok. Not Composer | `plan-feature`, `write-jira-ticket`, dependency checks, human confirmation, launching implementer and synchronizer | Implement (outside the trivial fast track), review its own plan's code, open the PR, merge |
+| Implementer | One `generalPurpose` agent per ticket | Any model that stays faithful to the confirmed plan, Jira contract, and context | `develop-feature`: TDD, code, docs, evidence, launching reviewers | Invent ticket scope, create a local ticket file, review its own change, reuse a reviewer, open the PR, merge, mark the Jira issue Finalizado |
+| Reviewer | A new `generalPurpose` agent per review attempt | Any model that stays faithful to the confirmed plan, Jira contract, and context | `review-change`: plan, diff, acceptance, evidence. Return the result to the implementer, then record it on the pull request once that pull request exists | Fix the code, implement, reuse a previous reviewer identity, commit a review file |
+| Synchronizer | A `generalPurpose` agent after a clean review | Any model that stays faithful to the confirmed plan, Jira contract, and context | `synchronize`: commit if needed, push, PR, CI, wait for merge to `main`. Do not mark Finalizado | Merge, implement, rewrite the Jira contract, mark the Jira issue Finalizado |
+
+## Orchestrator model
+
+The orchestrator proposes scope, the Jira contract, dependencies, and the plan. That work needs a proposing model:
+
+- Effort at least `high`
+- Prefer the optimal available proposing agent
+- Minimum Grok
+- Not Composer
+
+If the current session is Composer, or the effort is below `high`, stop and tell the human to rerun `plan-feature` on a qualifying orchestrator. Do not plan, write the Jira contract, or launch the implementer from that session.
+
+Implementer, reviewer, and synchronizer have no model floor. They must stay faithful to the confirmed requirements and context.
+
+## Handoff
+
+```
+human
+  -> orchestrator (plan + Jira contract + wait for confirmation)
+    -> implementer
+      -> reviewer attempt 1
+      -> reviewer attempt 2
+      -> ...
+    <- implementer returns implementation + last review
+  -> synchronizer (PR, CI, merge)
+```
+
+The human confirms the plan and Jira contract before the implementer starts. Later agents receive the Jira key (`PF-N`) and load the work item from Jira. If Jira cannot be read, stop. Do not invent a local ticket file. A numeric confidence score is not a gate. If a required fact is not explicit, ask.
+
+Parent epics are trackers. They are not implementable slices and they are not blocking `Depends on` entries for their children.

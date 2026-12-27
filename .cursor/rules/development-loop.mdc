@@ -1,0 +1,29 @@
+---
+description: Enforce the Portfolio agent development loop, including roles, fast track, TDD, evidence, independent review, docs, PR, CI, and merge
+alwaysApply: true
+---
+
+# Development loop
+
+Follow `AGENTS.md`, `.agents/roles.md`, and `.agents/workflow.md` on every implementation task. Start feature work with `plan-feature`. The orchestrator loads the Jira work item (`PF-N`), writes the live contract to Jira with `write-jira-ticket`, keeps the plan out of git, waits for human confirmation, then launches a separate implementer. Later agents receive the Jira key. The implementer runs `develop-feature`, uses TDD, and launches a new reviewer for every review attempt. After a passing review, the orchestrator launches `synchronize`.
+
+- Plan the feature before coding (except under the documented fast track for trivial copy or project-data edits)
+- The orchestrator must be a proposing model with effort at least `high`, minimum Grok, not Composer
+- Implementer, reviewer, and synchronizer may use any model that stays faithful to the confirmed plan and context
+- Load dependencies from Jira (`PF`). Block if a dependency is not done in Jira. If Jira cannot be read, stop. Unify cyclic tickets
+- Keep the plan on the Jira work item and in the orchestrator handoff. Do not commit plans to git
+- Wait for the human to confirm the plan and Jira contract before launching the implementer
+- Do not implement in the orchestrator (except when explicitly using the fast track for trivial copy or project-data edits)
+- The implementer never invents ticket scope
+- Do not create a local ticket file. Jira project `PF` is the only ticket store
+- If acceptance criteria or definitions are ambiguous, ask the human before locking them
+- Review `.agents/practices.md` and current library docs; report differences instead of assuming
+- Cover new or changed acceptance criteria with tests, using TDD, and run `npm test`, `npm run typecheck`, and `npm run build`
+- Put evidence on the pull request linked to the Jira ticket. Do not commit evidence, plans, or reviews to git
+- Update implicated `docs/` files and `README.md` in the same change
+- Planning starts and implementation starts move the Jira issue to En curso. Put the unpadded Jira key (`PF-N`) on the branch, the commit message, and the pull request title. Jira Automation moves it to En revisión when the pull request opens against `main`, and to Finalizado only after the merge to `main`. Do not mark Finalizado
+- A reviewer must be a different agent from the implementer, and a new agent on every attempt. Record the review on the pull request once that pull request exists
+- After a passing review, the synchronizer opens the PR, checks CI, and waits for the merge to `main`. GitHub auto-merge completes low and medium risk pull requests. Sensitive paths (`src/server/**`, workflows, `vite.config.ts`, agent/branch rules) wait for a human merge
+- Fast track applies only to trivial copy edits or project-data updates with no new logic, routing, or sensitive paths; tests, PR evidence, green CI, and the `PF-N` key remain mandatory
+- Do not mark work done if tests, evidence, docs, review, PR, CI, or merge were skipped
+- No agent merges. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Nobody can bypass those checks. Sensitive paths still need a human merge
