@@ -17,7 +17,7 @@ This folder is the lightweight source of truth for how the app and its developme
 
 | Area | Choice |
 | --- | --- |
-| Language & Runtime | TypeScript 5.9, Node 24 |
+| Language & Runtime | TypeScript 5.9, Node 24, npm 11 (pinned by `packageManager` in `package.json` so Cloudflare Workers Builds and CI install with the same npm) |
 | Frontend | React 19, TanStack Start + TanStack Router (file-based routing), Vite 7, Tailwind CSS 4, Shadcn/Radix UI, Vaul, Lucide |
 | Server & Build | TanStack Start server functions (`src/server/`), Nitro (`vite.config.ts`), Zod 4, Brevo (`@getbrevo/brevo`) |
 | Tests & Quality | Vitest 4, Testing Library, `jsdom`, `@vitest/coverage-v8`, TypeScript `tsc --noEmit`, SonarQube Cloud |

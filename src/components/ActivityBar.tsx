@@ -16,7 +16,7 @@ export default function ActivityBar({ isExplorerOpen, onToggleExplorer, setIsExp
 
     const handleExplorerClick = () => {
         if (location.pathname === '/debug') {
-            navigate({ to: lastVisitedPath });
+            void navigate({ to: lastVisitedPath });
             setIsExplorerOpen(true); // This might need update if we want to open mobile drawer too?
             // Actually, if we are in debug and go back, we probably want to restore state.
             // For now, let's trust onToggleExplorer will handle the main toggle action.

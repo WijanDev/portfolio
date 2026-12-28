@@ -25,7 +25,7 @@ The only ticket store is Jira project `PF`. The only ticket id is the Jira key (
 
 Cursor also applies [`.cursor/rules/development-loop.mdc`](.cursor/rules/development-loop.mdc).
 
-Git flow: [`.agents/git-flow.md`](.agents/git-flow.md). `main` is the target trunk-based integration line and GitHub default branch (`production` remains active only until the repository branch rename completes). Ticket branches are `feat/PF-<jira-key>-slug` (or cloud `cursor/pf-<jira-key>-slug-...`). PRs target the default branch (`main`).
+Git flow: [`.agents/git-flow.md`](.agents/git-flow.md). `main` is the trunk-based integration line and GitHub default branch. Ticket branches are `feat/PF-<jira-key>-slug` (or cloud `cursor/pf-<jira-key>-slug-...`). PRs target the default branch (`main`).
 
 ## Human entry point
 
