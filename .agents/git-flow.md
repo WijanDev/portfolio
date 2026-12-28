@@ -1,6 +1,6 @@
 # Git flow
 
-Status: **adopted** (branch rename from `production` to `main` and GitHub admin ruleset activation follow as explicit repository admin steps).
+Status: **adopted**.
 
 Portfolio uses a trunk-based flow. `main` is the live integration line and production deployment branch.
 
@@ -46,7 +46,7 @@ feat/PF-<jira-key>-slug
 
 ## Repository configuration
 
-- `main` is the single long-lived remote branch (replacing legacy `production` and `development` once the admin rename step completes; CI keeps both `main` and `production` push triggers active during the transition)
+- `main` is the single long-lived remote branch and the GitHub default branch
 - Pull requests target `main`
 - CI runs `Run Tests & Coverage` (with SonarQube Cloud), `Typecheck`, and `Build` on pushes to `main` and on pull requests
 - [`.github/rulesets/development-shield.json`](../.github/rulesets/development-shield.json) requires a pull request, dismisses stale approvals, and requires `Run Tests & Coverage`, `SonarCloud Code Analysis`, `Typecheck`, `Build`, and `No failing reviews`
@@ -58,4 +58,4 @@ feat/PF-<jira-key>-slug
 
 ## Why this model
 
-One developer does not need permanent `development` / `production` branches to move the same commit through environments. `main` is the single integration and production deploy line, protected by required checks, SonarCloud, and risk-based auto-merge.
+One developer does not need separate long-lived branches to move the same commit through environments. `main` is the single integration and production deploy line, protected by required checks, SonarCloud, and risk-based auto-merge.

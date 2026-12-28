@@ -11,12 +11,19 @@ function readRepoFile(relativePath: string): string {
 }
 
 describe('portfolio CI, dependabot, sonar, and agent OS contracts', () => {
-  it('keeps push triggers for both main and production until the branch rename completes', () => {
+  it('triggers CI on pushes to main only and on pull requests', () => {
     const ci = readRepoFile('.github/workflows/ci.yml');
 
-    expect(ci).toMatch(/-\s+main/);
-    expect(ci).toMatch(/-\s+production/);
-    expect(ci).toMatch(/pull_request:/);
+    expect(ci).toMatch(/push:\n\s+branches:\n\s+- main\n\s+pull_request:/);
+  });
+
+  it('pins npm so Cloudflare Workers Builds and CI use the same installer', () => {
+    const pkg = JSON.parse(readRepoFile('package.json'));
+
+    expect(pkg.packageManager).toMatch(/^npm@11\.\d+\.\d+$/);
+
+    const ci = readRepoFile('.github/workflows/ci.yml');
+    expect(ci.match(/name: Use the pinned npm version/g)).toHaveLength(3);
   });
 
   it('defines the typecheck script in package.json and aligns sonar-project.properties', () => {
