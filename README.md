@@ -4,7 +4,7 @@
 
 [![React](https://img.shields.io/badge/React-19-blue?logo=react&style=for-the-badge)](https://react.dev)
 [![TanStack Start](https://img.shields.io/badge/TanStack_Start-1.x-red?logo=react&style=for-the-badge)](https://tanstack.com/start)
-[![Vite](https://img.shields.io/badge/Vite-7-purple?logo=vite&style=for-the-badge)](https://vitejs.dev)
+[![Vite](https://img.shields.io/badge/Vite-8-purple?logo=vite&style=for-the-badge)](https://vitejs.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript&style=for-the-badge)](https://www.typescriptlang.org)
 
 Welcome to my portfolio! This isn't just a static list of projects; it's a fully functional web application designed to emulate the experience of the **VS Code IDE**.

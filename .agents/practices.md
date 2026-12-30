@@ -37,7 +37,7 @@ Before using or changing a library API, read current docs (Context7 or official 
 
 - TanStack Start server functions and build plugins
 - TanStack Router file-based routing and `@tanstack/router-generator`
-- Vite 7 and Nitro build options
+- Vite 8 and Nitro build options
 - Tailwind CSS 4 and Shadcn/Radix UI primitives
 - Brevo Node SDK (`@getbrevo/brevo`)
 - Vitest 4 and Testing Library

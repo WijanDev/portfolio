@@ -4,7 +4,7 @@ README for coding agents. Humans start at [README.md](README.md) and [docs/docs.
 
 ## Product
 
-VS Code Portfolio is a public interactive developer portfolio built as **one TanStack Start app** (React 19, TanStack Router, Vite 7, Tailwind CSS 4, Shadcn/Radix UI, Nitro) with a single server function (`src/server/send-email.ts` + `src/server/email-service.ts`) backed by Brevo for the contact form. There is no authentication and no database.
+VS Code Portfolio is a public interactive developer portfolio built as **one TanStack Start app** (React 19, TanStack Router, Vite 8, Tailwind CSS 4, Shadcn/Radix UI, Nitro) with a single server function (`src/server/send-email.ts` + `src/server/email-service.ts`) backed by Brevo for the contact form. There is no authentication and no database.
 
 ## Source of truth
 
