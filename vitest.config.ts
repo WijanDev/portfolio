@@ -6,7 +6,8 @@ import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
     plugins: [
-        viteReact(),
+        // plugin-react 5.2 ships its own Vite 8 types, which differ from the Vite copy bundled with Vitest
+        viteReact() as never,
         viteTsConfigPaths({
             projects: ['./tsconfig.json'],
         }),
