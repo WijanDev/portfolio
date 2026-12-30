@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   contact,
   menuItems,
@@ -22,6 +22,7 @@ export default function App() {
   )
   const [cursor, setCursor] = useState(0)
   const [soundOn, setSoundOn] = useState(false)
+  const menuRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   const goTitle = useCallback(() => {
     setSection(null)
@@ -56,6 +57,11 @@ export default function App() {
 
       if (section) return
 
+      const target = event.target
+      if (target instanceof HTMLElement && target.closest('.sound')) {
+        return
+      }
+
       if (event.key === 'ArrowDown' || event.key === 's' || event.key === 'S') {
         event.preventDefault()
         setCursor((value) => {
@@ -85,6 +91,11 @@ export default function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [cursor, goTitle, openSection, section, soundOn])
+
+  useEffect(() => {
+    if (section) return
+    menuRefs.current[cursor]?.focus()
+  }, [cursor, menuRefs, section])
 
   const title = useMemo(
     () => menuItems.find((item) => item.id === section)?.label ?? 'Menú principal',
@@ -116,6 +127,7 @@ export default function App() {
       ) : (
         <TitleScreen
           cursor={cursor}
+          menuRefs={menuRefs}
           onHover={setCursor}
           onOpen={openSection}
         />
@@ -126,10 +138,12 @@ export default function App() {
 
 function TitleScreen({
   cursor,
+  menuRefs,
   onHover,
   onOpen,
 }: {
   cursor: number
+  menuRefs: { current: (HTMLButtonElement | null)[] }
   onHover: (index: number) => void
   onOpen: (id: SectionId) => void
 }) {
@@ -147,8 +161,12 @@ function TitleScreen({
           return (
             <button
               key={item.id}
+              ref={(node) => {
+                menuRefs.current[index] = node
+              }}
               type="button"
               className={selected ? 'menu-item selected' : 'menu-item'}
+              aria-current={selected ? 'true' : undefined}
               onMouseEnter={() => onHover(index)}
               onFocus={() => onHover(index)}
               onClick={() => onOpen(item.id)}

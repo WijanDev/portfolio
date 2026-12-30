@@ -7,7 +7,7 @@ export const profile = {
   intro:
     'Construyo aplicaciones web full stack con foco en rendimiento, escalabilidad y mantenibilidad.',
   welcome:
-    'Bienvenido a esta vista previa. El portfolio actual imita VS Code; aquí la misma presentación se lee como un menú de título.',
+    'Esta vista previa presenta el mismo contenido del portfolio como un menú de título: presentación, proyectos, blog, CV y contacto.',
 } as const
 
 export const contact = {
