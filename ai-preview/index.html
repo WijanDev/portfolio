@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wijan Ruiz Mok · AI Product Engineer</title>
+    <meta
+      name="description"
+      content="Vista previa profesional de Wijan Ruiz Mok como AI Product Engineer. Presentación, método de trabajo con IA, proyectos y contacto."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <p class="preview-banner" role="status">
+      Vista previa privada. No es el sitio en producción.
+    </p>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#presentacion">
+          <span class="brand-name">Wijan Ruiz Mok</span>
+          <span class="brand-role">AI Product Engineer</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Menú
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Secciones">
+          <a href="#presentacion">Presentación</a>
+          <a href="#metodo">Método</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#cv">CV</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section id="presentacion" class="hero wrap">
+        <p class="eyebrow">Presentación</p>
+        <h1>Wijan Ruiz Mok</h1>
+        <p class="lede">
+          AI Product Engineer. Construyo aplicaciones web full stack con foco en
+          rendimiento, escalabilidad y mantenibilidad, y trabajo con agentes de
+          IA dentro de un flujo con contrato, revisión independiente, CI y
+          despliegue controlado.
+        </p>
+        <dl class="facts">
+          <div>
+            <dt>Rol en esta vista</dt>
+            <dd>AI Product Engineer</dd>
+          </div>
+          <div>
+            <dt>Rol publicado hoy</dt>
+            <dd>Senior Software Engineer</dd>
+          </div>
+          <div>
+            <dt>Disponibilidad</dt>
+            <dd>Open to work</dd>
+          </div>
+        </dl>
+        <div class="hero-actions">
+          <a class="button" href="#proyectos">Ver proyectos</a>
+          <a class="button button-secondary" href="#contacto">Contacto</a>
+        </div>
+      </section>
+
+      <section id="metodo" class="section wrap">
+        <p class="eyebrow">Cómo trabajo con IA</p>
+        <h2>Agentes con contrato, revisión y puertas de calidad</h2>
+        <p class="section-intro">
+          El uso de IA no sustituye el criterio. En este repositorio el trabajo
+          avanza con roles separados, confirmación humana y comprobaciones
+          automáticas. Aquí se describe el método, sin secretos ni credenciales.
+        </p>
+        <ol class="method-list">
+          <li>
+            <h3>Plan y contrato</h3>
+            <p>
+              Un orquestador lee el ticket, revisa dependencias y escribe el
+              alcance. El plan queda fuera de git. Si un criterio es ambiguo, se
+              pregunta antes de cerrarlo.
+            </p>
+          </li>
+          <li>
+            <h3>Confirmación humana</h3>
+            <p>
+              Nadie implementa hasta que una persona confirma el plan y el
+              contrato. Esa pausa evita que el agente invente alcance.
+            </p>
+          </li>
+          <li>
+            <h3>Implementación con tests</h3>
+            <p>
+              Un implementador distinto escribe primero las pruebas, luego el
+              código. Cubre el comportamiento nuevo, actualiza la documentación
+              y ejecuta tests, typecheck y build.
+            </p>
+          </li>
+          <li>
+            <h3>Revisión independiente</h3>
+            <p>
+              Cada intento lo revisa un agente nuevo, distinto del
+              implementador. El revisor no corrige el código: acepta o pide
+              cambios sobre el contrato, el diff y la evidencia.
+            </p>
+          </li>
+          <li>
+            <h3>CI y despliegue</h3>
+            <p>
+              El pull request pasa tests, análisis, typecheck, build y la puerta
+              de revisión. El merge a <code>main</code> es la línea de
+              integración. Los cambios sensibles esperan un merge humano. Ningún
+              agente fusiona su propio trabajo.
+            </p>
+          </li>
+        </ol>
+        <aside class="note">
+          <p>
+            Los secretos del formulario de contacto y de CI viven fuera del
+            repositorio. Esta vista no incluye claves, tokens ni el servicio de
+            correo de producción.
+          </p>
+        </aside>
+      </section>
+
+      <section id="proyectos" class="section wrap">
+        <p class="eyebrow">Proyectos</p>
+        <h2>Trabajo publicado</h2>
+        <p class="section-intro">
+          El portfolio actual publica un proyecto. El resto de esta sección
+          describe ese mismo trabajo y este repositorio, sin resultados
+          inventados.
+        </p>
+
+        <article class="project">
+          <div class="project-copy">
+            <p class="project-kicker">Proyecto publicado</p>
+            <h3>Toolbox</h3>
+            <p>
+              Una colección de herramientas para finanzas y desarrolladores.
+              Stack publicado en el portfolio: React, TypeScript, Tailwind CSS y
+              TanStack Start.
+            </p>
+            <p>
+              En la demo pública aparecen Meeting Cost, Currency Converter, SQL
+              Converter (lenguaje natural a SQL con IA), Credit Simulator y
+              Percentage Calc.
+            </p>
+            <ul class="tags">
+              <li>React</li>
+              <li>TypeScript</li>
+              <li>Tailwind CSS</li>
+              <li>TanStack Start</li>
+            </ul>
+            <p class="project-links">
+              <a href="https://toolbox.wijan.dev" rel="noopener noreferrer"
+                >Demo</a
+              >
+              <a
+                href="https://github.com/WijanDev/toolbox"
+                rel="noopener noreferrer"
+                >Código</a
+              >
+            </p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-copy">
+            <p class="project-kicker">Este repositorio</p>
+            <h3>Portfolio</h3>
+            <p>
+              El sitio en producción es un portfolio interactivo con estética de
+              VS Code, construido con React 19, TanStack Start, Vite, Tailwind
+              CSS 4 y Nitro. Incluye un formulario de contacto validado en el
+              servidor.
+            </p>
+            <p>
+              Este repositorio también documenta el flujo con agentes, Jira,
+              revisión independiente, CI y merge a <code>main</code>. Esa es la
+              práctica que esta vista presenta como método de trabajo.
+            </p>
+            <ul class="tags">
+              <li>React 19</li>
+              <li>TanStack Start</li>
+              <li>TypeScript</li>
+              <li>Vite</li>
+              <li>Tailwind CSS 4</li>
+              <li>Nitro</li>
+            </ul>
+            <p class="project-links">
+              <a href="https://wijan.dev" rel="noopener noreferrer"
+                >Sitio actual</a
+              >
+              <a
+                href="https://github.com/WijanDev/portfolio"
+                rel="noopener noreferrer"
+                >Código</a
+              >
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section id="cv" class="section wrap">
+        <p class="eyebrow">CV</p>
+        <h2>Hechos publicados</h2>
+        <p class="section-intro">
+          El repositorio no documenta empleadores, fechas de empleo ni títulos
+          académicos. Esta ficha no los inventa.
+        </p>
+        <div class="cv-grid">
+          <article>
+            <h3>Identidad</h3>
+            <p>Wijan Ruiz Mok</p>
+            <p>Rol publicado en el sitio actual: Senior Software Engineer</p>
+            <p>Estado publicado: Open to work</p>
+          </article>
+          <article>
+            <h3>Experiencia en el sitio</h3>
+            <p>
+              La vista de depuración del portfolio calcula los años de
+              experiencia a partir del 15 de febrero de 2016.
+            </p>
+          </article>
+          <article>
+            <h3>Práctica</h3>
+            <p>
+              Aplicaciones web full stack con foco en rendimiento,
+              escalabilidad y mantenibilidad.
+            </p>
+            <p>
+              Stack del portfolio actual: React 19, TanStack Start, TanStack
+              Router, TypeScript, Vite, Tailwind CSS 4 y Nitro.
+            </p>
+          </article>
+          <article>
+            <h3>Enlaces públicos</h3>
+            <p>
+              <a href="https://github.com/WijanDev" rel="noopener noreferrer"
+                >github.com/WijanDev</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://www.linkedin.com/in/wijan-ruiz-mok/"
+                rel="noopener noreferrer"
+                >linkedin.com/in/wijan-ruiz-mok</a
+              >
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contacto" class="section wrap contact">
+        <p class="eyebrow">Contacto</p>
+        <h2>Canales ya publicados</h2>
+        <p class="section-intro">
+          El portfolio actual publica GitHub y LinkedIn. El formulario de
+          producción envía correo; esta vista previa no incluye ese servicio.
+        </p>
+        <ul class="contact-list">
+          <li>
+            <span>GitHub</span>
+            <a href="https://github.com/WijanDev" rel="noopener noreferrer"
+              >https://github.com/WijanDev</a
+            >
+          </li>
+          <li>
+            <span>LinkedIn</span>
+            <a
+              href="https://www.linkedin.com/in/wijan-ruiz-mok/"
+              rel="noopener noreferrer"
+              >https://www.linkedin.com/in/wijan-ruiz-mok/</a
+            >
+          </li>
+          <li>
+            <span>Sitio actual</span>
+            <a href="https://wijan.dev/contact" rel="noopener noreferrer"
+              >https://wijan.dev/contact</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>Wijan Ruiz Mok · vista previa aislada</p>
+        <p>El código de producción en <code>src/</code> no cambia con esta vista.</p>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
